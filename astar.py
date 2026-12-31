@@ -170,10 +170,10 @@ def astar(
         closed.add(current)
         base = g_score[current]
         for nxt, step in neighbors(grid, current, diagonal):
-            if nxt in closed:
-                continue
             tentative = base + step
             if tentative < g_score.get(nxt, math.inf):
+                # An admissible but inconsistent heuristic can close a cell too early.
+                closed.discard(nxt)
                 g_score[nxt] = tentative
                 came_from[nxt] = current
                 counter += 1

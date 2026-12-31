@@ -137,6 +137,17 @@ class TestOptimalityVsDijkstra(unittest.TestCase):
         self.assertGreater(checked, 0)
         self.assertGreater(no_path, 0, "no unreachable cases -- weaken obstacles?")
 
+    def test_reopen_cell_after_a_better_path(self):
+        grid = [[0] * 7, [0, 0, 0, 1, 1, 1, 1]]
+        start, goal = (0, 0), (0, 6)
+
+        def estimate(cell, target):
+            return 5 if cell == (0, 1) else 0
+
+        result = A.astar(grid, start, goal, heuristic=estimate)
+        self.assertEqual(result[1], 6)
+        self.assertEqual(result[1], A.dijkstra(grid, start, goal)[1])
+
     def test_optimal_4_connected(self):
         self._run(diagonal=False)
 
